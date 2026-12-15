@@ -1,0 +1,695 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhantomWizardDev | GitHub Pages Portfolio</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222222;
+            --border-color: #333333;
+            --text-primary: #f5f5f5;
+            --text-muted: #a3a3a3;
+            --accent-blue: #0766da;
+            --accent-amber: #d97706;
+            --accent-green: #4ade80;
+            --accent-red: #dc2626;
+        }
+
+        body.light-mode {
+            --bg-primary: #f4f4f5;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f9fafb;
+            --border-color: #d4d4d8;
+            --text-primary: #18181b;
+            --text-muted: #52525b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--text-primary);
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 36px 24px 64px 24px;
+        }
+
+        .hero {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-green);
+            background-color: rgba(74, 222, 128, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+
+        .hero p {
+            margin: 0 0 22px 0;
+            color: var(--text-muted);
+            max-width: 680px;
+            font-size: 16px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0656b8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-blue);
+        }
+
+        .featured-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 720px) {
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .repo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .repo-title h3 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .pill {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .featured-desc {
+            color: var(--text-muted);
+            margin: 0 0 16px 0;
+            font-size: 15px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tech-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .mini-board {
+            display: grid;
+            grid-template-columns: repeat(5, 34px);
+            grid-template-rows: repeat(5, 34px);
+            gap: 3px;
+            background-color: #2b2b2b;
+            border: 2px solid #444444;
+            border-radius: 8px;
+            padding: 6px;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        .mini-cell {
+            background-color: #161616;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mini-path {
+            background-color: #4a3525;
+        }
+
+        .mini-archer {
+            background-color: var(--accent-blue);
+        }
+
+        .mini-cannon {
+            background-color: var(--accent-amber);
+        }
+
+        .mini-enemy {
+            background-color: var(--accent-red);
+        }
+
+        .grid-caption {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+
+        .repo-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .repo-card:hover {
+            border-color: #555555;
+        }
+
+        .repo-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+        }
+
+        .repo-card p {
+            margin: 0 0 14px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .repo-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .repo-footer a {
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .repo-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .url-box {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#top" class="brand">
+                <span class="brand-badge">PW</span>
+                <span>PhantomWizardDev</span>
+            </a>
+            <nav>
+                <a href="#featured">Featured Game</a>
+                <a href="#projects">Projects</a>
+                <a href="https://github.com/PhantomWizardDev" target="_blank"
+                    rel="noopener noreferrer">GitHub Profile</a>
+                <button id="themeToggle" class="theme-btn" type="button">
+                    Light Mode
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <span class="hero-tag">GitHub Pages Hub</span>
+            <h1>Web Games &amp; Interactive Projects</h1>
+            <p>
+                Welcome to my GitHub homepage. Explore browser-based games and
+                front-end experiments built with vanilla HTML, CSS, and
+                JavaScript—starting with my 10x10 grid Tower Defense game.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary"
+                    href="https://phantomwizarddev.github.io/tower-defense-game/"
+                    target="_blank" rel="noopener noreferrer">
+                    Play Tower Defense Live
+                </a>
+                <a class="btn btn-secondary"
+                    href="https://github.com/PhantomWizardDev/tower-defense-game"
+                    target="_blank" rel="noopener noreferrer">
+                    View Source Repository
+                </a>
+            </div>
+        </section>
+
+        <section id="featured">
+            <div class="section-header">
+                <h2>Featured Project</h2>
+            </div>
+
+            <article class="featured-card">
+                <div>
+                    <div class="repo-title">
+                        <h3>tower-defense-game</h3>
+                        <span class="pill">Public</span>
+                        <span class="pill">10 Waves</span>
+                    </div>
+                    <p class="featured-desc">
+                        A dark-themed, grid-based Tower Defense game. Place
+                        single-target Archer Towers and unlock multi-target
+                        Cannon Towers at Wave 3, manage gold and lives across
+                        10 escalating waves, and resume progress automatically
+                        via localStorage.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS Grid</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Manhattan Distance</span>
+                        <span class="tech-tag">localStorage</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary"
+                            href="https://phantomwizarddev.github.io/tower-defense-game/"
+                            target="_blank" rel="noopener noreferrer">
+                            Launch Game
+                        </a>
+                        <a class="btn btn-secondary"
+                            href="https://github.com/PhantomWizardDev/tower-defense-game"
+                            target="_blank" rel="noopener noreferrer">
+                            GitHub Repo
+                        </a>
+                    </div>
+                    <div class="url-box">
+                        <span id="gameUrl">
+                            https://phantomwizarddev.github.io/tower-defense-game/
+                        </span>
+                        <button id="copyUrlBtn" class="copy-btn" type="button">
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="mini-board" id="miniBoard"
+                        aria-label="Tower Defense board preview"></div>
+                    <p class="grid-caption">
+                        Interactive preview: A = Archer, C = Cannon, Red = Enemy
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section id="projects">
+            <div class="section-header">
+                <h2>Repositories</h2>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all"
+                        type="button">All</button>
+                    <button class="filter-btn" data-filter="game"
+                        type="button">Games</button>
+                    <button class="filter-btn" data-filter="web"
+                        type="button">Web Apps</button>
+                </div>
+            </div>
+
+            <div class="repo-grid" id="repoGrid">
+                <article class="repo-card" data-category="game">
+                    <div>
+                        <h3>tower-defense-game</h3>
+                        <p>
+                            10x10 CSS Grid strategy game with wave spawning,
+                            cooldown combat, and automatic browser save states.
+                        </p>
+                    </div>
+                    <div class="repo-footer">
+                        <span>HTML / CSS / JS</span>
+                        <a href="https://phantomwizarddev.github.io/tower-defense-game/"
+                            target="_blank" rel="noopener noreferrer">
+                            Play Demo &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <article class="repo-card" data-category="game">
+                    <div>
+                        <h3>browser-clicker-game</h3>
+                        <p>
+                            Incremental clicker prototype exploring upgrade
+                            scaling, milestone unlocks, and persistent state.
+                        </p>
+                    </div>
+                    <div class="repo-footer">
+                        <span>JavaScript</span>
+                        <a href="https://github.com/PhantomWizardDev"
+                            target="_blank" rel="noopener noreferrer">
+                            Browse GitHub &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <article class="repo-card" data-category="web">
+                    <div>
+                        <h3>PhantomWizardDev.github.io</h3>
+                        <p>
+                            Personal GitHub Pages landing page linking live
+                            hosted browser games and project source code.
+                        </p>
+                    </div>
+                    <div class="repo-footer">
+                        <span>HTML / CSS / JS</span>
+                        <a href="#featured">Featured Above &uarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Built with HTML, CSS, and JavaScript &bull; Hosted on GitHub Pages
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const copyUrlBtn = document.getElementById("copyUrlBtn");
+        const gameUrl = document.getElementById("gameUrl");
+        const miniBoard = document.getElementById("miniBoard");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const repoCards = document.querySelectorAll(".repo-card");
+
+        // Load saved theme preference if available
+        if (localStorage.getItem("ghHomeTheme") === "light") {
+            document.body.classList.add("light-mode");
+            themeToggle.textContent = "Dark Mode";
+        }
+
+        themeToggle.addEventListener("click", function() {
+            document.body.classList.toggle("light-mode");
+            const isLight = document.body.classList.contains("light-mode");
+            themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+            localStorage.setItem("ghHomeTheme", isLight ? "light" : "dark");
+        });
+
+        // Copy live GitHub Pages game URL to clipboard
+        copyUrlBtn.addEventListener("click", function() {
+            const urlText = gameUrl.textContent.trim();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(urlText).then(function() {
+                    copyUrlBtn.textContent = "Copied!";
+                    setTimeout(function() {
+                        copyUrlBtn.textContent = "Copy Link";
+                    }, 1500);
+                });
+            }
+        });
+
+        // Filter repository cards by category
+        filterButtons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                filterButtons.forEach(function(btn) {
+                    btn.classList.remove("active");
+                });
+                button.classList.add("active");
+
+                const selected = button.getAttribute("data-filter");
+                repoCards.forEach(function(card) {
+                    const category = card.getAttribute("data-category");
+                    if (selected === "all" || category === selected) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // Render a miniature 5x5 visual preview of the Tower Defense board
+        const previewLayout = [
+            "P", "E", "E", ".", ".",
+            ".", "C", "E", ".", ".",
+            ".", ".", "P", "A", ".",
+            ".", ".", "P", ".", ".",
+            ".", ".", "P", "P", "P"
+        ];
+
+        previewLayout.forEach(function(tile) {
+            const cell = document.createElement("div");
+            cell.classList.add("mini-cell");
+
+            if (tile === "P") {
+                cell.classList.add("mini-path");
+            } else if (tile === "A") {
+                cell.classList.add("mini-archer");
+                cell.textContent = "A";
+            } else if (tile === "C") {
+                cell.classList.add("mini-cannon");
+                cell.textContent = "C";
+            } else if (tile === "E") {
+                cell.classList.add("mini-enemy");
+                cell.textContent = "3";
+            }
+
+            miniBoard.appendChild(cell);
+        });
+    </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Generated index.html successfully.")
